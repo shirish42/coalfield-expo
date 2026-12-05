@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor Registration – Coalfield Trade Expo 2026</title>
+<meta name="description" content="Register free for Coalfield Trade Expo 2026 (3rd Edition), 17–20 December 2026, Rajbari Ground, Searsole, Raniganj. Get your QR entry pass instantly.">
+<meta property="og:title" content="Coalfield Trade Expo 2026 – Free Visitor Registration">
+<meta property="og:description" content="17–20 Dec 2026 · 3–8 PM · Rajbari Ground, Searsole, Raniganj. Register and get your QR entry pass.">
+<meta name="theme-color" content="#e31e24">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="assets.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img class="rcc" data-img="rcc" alt="Raniganj Chamber of Commerce, established 1959" width="228" height="235">
+  <span class="presents" aria-hidden="true">PRESENTS</span>
+  <img class="expo" data-img="expo" alt="Coalfield Trade Expo 2026, 3rd Edition" width="195" height="195">
+  <div class="spon">Title sponsor<img data-img="qgreen-mark" alt="Q Green" width="281" height="48"></div>
+</div></header>
+
+<div class="band-red"><h1>COALFIELD TRADE EXPO 2026</h1><p>Presented by Raniganj Chamber of Commerce</p></div>
+<div class="band-blue"><small>Coalfield Trade Expo 2026 invites you to</small><p>Explore, Connect and Grow.</p></div>
+<div class="free-strip" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 6v12" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/></svg><b>FREE ENTRY FOR ALL</b><span>No ticket to buy · Just register &amp; show your QR</span></div>
+
+<main class="wrap"><div class="grid">
+  <section class="hero" aria-labelledby="hero-h">
+    <span class="stamp" aria-hidden="true">FREE<br>ENTRY</span>
+    <h2 id="hero-h">Be part of an experience filled with <em>innovation, collaboration and growth.</em></h2>
+    <p class="lead"><strong class="hl">Entry is absolutely free for everyone.</strong> Register once and use the same QR pass on all four days of the expo.</p>
+    <div class="info">
+      <div>__CAL__<p style="margin:0"><b>17th – 20th Dec</b><span>2026 · 4 days</span></p></div>
+      <div>__CLOCK__<p style="margin:0"><b>3:00 – 8:00 PM</b><span>Every day</span></p></div>
+      <div>__PIN__<p style="margin:0"><b>Rajbari Ground</b><span>Searsole, Raniganj, West Bengal</span></p></div>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Fill in your name, mobile number and email.</span></li>
+      <li><span class="n">2</span><span>Get your personal QR pass on screen and by email.</span></li>
+      <li><span class="n">3</span><span>Show the QR at the entry gate on any expo day.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="panel" aria-live="polite">
+    <!-- registration form -->
+    <div id="form-view">
+      <div class="card-h"><h3>Visitor registration <span class="badge">FREE ENTRY</span></h3><p>Takes 30 seconds · no payment needed</p></div>
+      <form class="card-b" id="reg" novalidate>
+        <div id="form-alert" class="alert bad hidden" role="alert"></div>
+        <div class="field"><label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" required placeholder="e.g. Ramesh Agarwal">
+          <div class="err" id="name-err"></div></div>
+        <div class="field"><label for="company">Company / organisation <i>(optional)</i></label>
+          <input id="company" name="company" autocomplete="organization" maxlength="100" placeholder="e.g. Agarwal Traders">
+          <div class="err" id="company-err"></div></div>
+        <div class="field"><label for="phone">Mobile number</label>
+          <div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" required placeholder="10-digit mobile"></div>
+          <div class="err" id="phone-err"></div></div>
+        <div class="field"><label for="email">Email address</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required placeholder="you@example.com">
+          <div class="err" id="email-err"></div></div>
+        <button class="btn btn-red" id="submit" type="submit">Get my free entry pass</button>
+        <p class="note">Your details are used only for expo entry and are visible only to the organising committee.</p>
+        <div class="mine hidden" id="mine"><h4>Passes saved on this phone</h4><div id="mine-list"></div></div>
+      </form>
+    </div>
+
+    <!-- pass -->
+    <div id="pass-view" class="hidden">
+      <div class="card-h"><h3 id="pass-title">Your entry pass is ready</h3><p id="pass-sub">Save it or share it — show it at the gate</p></div>
+      <div class="card-b">
+        <div id="pass-alert" class="alert good hidden"></div>
+        <img id="pass-img" class="pass-img" alt="">
+        <div class="pass-actions">
+          <button class="btn btn-blue" id="dl" type="button">__DL__ Download</button>
+          <button class="btn btn-wa" id="share" type="button">__WA__ WhatsApp</button>
+          <button class="btn btn-ghost full" id="another" type="button">Register another visitor</button>
+        </div>
+        <p class="note">Tip: you can also long-press the pass to save it to your gallery.</p>
+      </div>
+    </div>
+
+    <div id="load-view" class="hidden card-b" style="text-align:center;padding:60px 20px">
+      <div class="spin" style="border-color:#d9e1f2;border-top-color:#2e3192;width:36px;height:36px;margin:auto"></div>
+      <p id="load-msg" style="color:#5a6390">Loading your pass…</p>
+    </div>
+  </section>
+</div></main>
+
+<section class="sponsors"><div class="wrap">
+  <h3>Our sponsors</h3>
+  <div class="sp-row">
+    <div class="sp"><small>TITLE SPONSOR</small><img data-img="qgreen" alt="Q Green – manufacturer of fly ash brick, concrete block and paver block making machines" width="285" height="150"></div>
+    <div class="sp"><small>PLATINUM SPONSOR</small><img data-img="vivekananda" alt="Vivekananda Hospital, Durgapur" width="165" height="162"></div>
+    <div class="sp"><small>SILVER SPONSOR</small><img data-img="eastern" alt="Eastern Trade Syndicate – switchgear and electrical solutions" width="277" height="52"></div>
+  </div>
+</div></section>
+
+<footer class="foot">
+  <div class="ph"><a href="tel:9434009965">9434009965</a><a href="tel:9332321014">9332321014</a><a href="tel:9732000767">9732000767</a><a href="tel:9832145006">9832145006</a></div>
+  <p>Organised by Raniganj Chamber of Commerce · Estd 1959</p>
+</footer>
+
+<script src="qr.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  for (const el of document.querySelectorAll('.info div, .pass-actions button')) {
+    el.innerHTML = el.innerHTML.replace('__CAL__', CTE.icons.cal).replace('__CLOCK__', CTE.icons.clock).replace('__PIN__', CTE.icons.pin).replace('__DL__', CTE.icons.dl).replace('__WA__', CTE.icons.wa);
+  }
+  let current = null, currentBlob = null;
+  const views = ['form-view', 'pass-view', 'load-view'];
+  const show = v => { views.forEach(x => $(x).classList.toggle('hidden', x !== v)); };
+  const mine = () => CTE.store.get('cte_passes', []);
+  const remember = p => { const list = mine().filter(x => x.id !== p.id); list.unshift({ id: p.id, name: p.name, company: p.company }); CTE.store.set('cte_passes', list.slice(0, 10)); };
+
+  function renderMine() {
+    const list = mine();
+    $('mine').classList.toggle('hidden', !list.length);
+    $('mine-list').innerHTML = list.map(p => '<button type="button" data-id="' + CTE.esc(p.id) + '"><span>' + CTE.esc(p.name) + '</span><b>' + CTE.esc(p.id) + '</b></button>').join('');
+  }
+  $('mine-list').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (!b) return;
+    const p = mine().find(x => x.id === b.dataset.id); if (p) showPass(p);
+  });
+
+  function setUrl(id) { CTE.setQuery(id ? { id: id } : {}); }
+
+  async function showPass(p, note) {
+    current = p; currentBlob = null;
+    show('load-view'); $('load-msg').textContent = 'Preparing your pass…';
+    const cv = await CTE.passCanvas(p);
+    $('pass-img').src = cv.toDataURL('image/png');
+    $('pass-img').alt = 'Entry pass ' + p.id + ' for ' + p.name + ' with QR code';
+    cv.toBlob(b => { currentBlob = b; }, 'image/png');
+    $('pass-alert').classList.toggle('hidden', !note);
+    $('pass-alert').textContent = note || '';
+    remember(p); setUrl(p.id); show('pass-view');
+    window.scrollTo({ top: $('panel').getBoundingClientRect().top + scrollY - 10, behavior: 'smooth' });
+  }
+
+  // validation
+  const rules = {
+    name: v => v.replace(/[^A-Za-zऀ-৿]/g, '').length >= 2 ? '' : 'Please enter your full name.',
+    company: () => '',
+    phone: v => { let d = v.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? '' : 'Enter a valid 10-digit mobile number.'; },
+    email: v => /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address.'
+  };
+  function check(k) { const msg = rules[k]($(k).value); $(k + '-err').textContent = msg; $(k).setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
+  Object.keys(rules).forEach(k => $(k).addEventListener('blur', () => { if ($(k).value) check(k); }));
+
+  $('reg').addEventListener('submit', async e => {
+    e.preventDefault();
+    const okAll = Object.keys(rules).map(check).every(Boolean);
+    if (!okAll) { const bad = document.querySelector('[aria-invalid=true]'); if (bad) bad.focus(); return; }
+    const btn = $('submit');
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Creating your pass…';
+    $('form-alert').classList.add('hidden');
+    try {
+      const r = await CTE.api({ action: 'register', name: $('name').value, company: $('company').value, phone: $('phone').value, email: $('email').value, source: CTE.PARAMS.src || 'web' });
+      if (r.hidden) {
+        $('form-alert').className = 'alert info';
+        $('form-alert').textContent = 'This mobile number is already registered with another email. ' + (r.emailed ? 'We have re-sent the pass to ' + r.maskedEmail + '.' : 'Please ask at the help desk.');
+      } else {
+        $('reg').reset();
+        await showPass(r.pass, r.existing ? 'You were already registered — here is your existing pass.' : (r.emailed ? 'A copy has been emailed to you.' : ''));
+      }
+    } catch (err) {
+      $('form-alert').className = 'alert bad';
+      $('form-alert').textContent = err.server ? err.message : 'Could not reach the server. Please check your internet and try again.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Get my free entry pass';
+    }
+  });
+
+  const getBlob = () => currentBlob ? Promise.resolve(currentBlob) : CTE.passCanvas(current).then(cv => new Promise(r => cv.toBlob(r, 'image/png')));
+
+  $('dl').addEventListener('click', async () => {
+    const b = await getBlob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'Expo-Pass-' + current.id + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+
+  $('share').addEventListener('click', async () => {
+    const link = CTE.SITE_URL + '?id=' + encodeURIComponent(current.id);
+    const text = 'My visitor pass for Coalfield Trade Expo 2026 (17–20 Dec, 3–8 PM, Rajbari Ground, Searsole, Raniganj): ' + link;
+    try {
+      const b = await getBlob();
+      const f = new File([b], 'Expo-Pass-' + current.id + '.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: text }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    CTE.openTab('https://wa.me/?text=' + encodeURIComponent(text));
+  });
+
+  $('another').addEventListener('click', () => { setUrl(''); show('form-view'); renderMine(); $('name').focus(); });
+
+  // start
+  renderMine();
+  const id = CTE.PARAMS.id;
+  if (id) {
+    const saved = mine().find(p => p.id === id.toUpperCase());
+    if (saved) showPass(saved);
+    else {
+      show('load-view');
+      CTE.api({ action: 'pass', id: id }).then(r => showPass(r.pass)).catch(err => {
+        show('form-view');
+        $('form-alert').className = 'alert bad';
+        $('form-alert').textContent = err.server ? err.message + ' You can register again below.' : 'Could not load the pass. Check your internet and refresh.';
+      });
+    }
+  }
+}
+</script>
+</body>
+</html>

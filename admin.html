@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Committee – Coalfield Trade Expo 2026</title>
+<meta name="theme-color" content="#2e3192">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="assets.js"></script>
+<style>
+body{background:#f3f6fc}
+.abar{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5}
+.abar .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px)}
+.abar img{height:40px;width:auto;background:#fff;border-radius:50%}
+.abar b{font:800 15px/1.1 Montserrat,sans-serif}.abar small{display:block;font-size:12px;opacity:.85}
+.abar .out{margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:10px;min-height:40px;padding:0 12px;font-weight:600;cursor:pointer}
+.tabs{display:flex;gap:6px;max-width:1180px;margin:auto;padding:0 max(3vw,12px) 8px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--yellow);color:var(--navy)}
+.pane{max-width:1180px;margin:auto;padding:16px max(3vw,12px) 40px}
+.login{max-width:420px;margin:7vh auto;padding:0 14px}
+/* scanner */
+.scan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.scan-grid{grid-template-columns:minmax(0,1fr)}}
+#reader{width:100%;min-height:280px;background:#0d1240;border-radius:16px;overflow:hidden;position:relative}
+#reader video{object-fit:cover}
+.cam-idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c9d2f5;padding:20px}
+.res{border-radius:16px;padding:22px 20px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.res h2{margin:0;font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.1}
+.res .nm{font:700 22px/1.2 Montserrat,sans-serif;margin-top:6px}.res .co{opacity:.92}
+.res .meta{font-size:14px;opacity:.9;margin-top:6px}
+.res.idle{background:#fff;color:var(--muted);border:1.5px dashed #c7d0e8;align-items:center;text-align:center}
+.res.entered{background:var(--ok)}.res.repeat{background:var(--warn);color:#2b1d00}.res.invalid{background:var(--bad)}.res.outside{background:var(--blue)}.res.queued{background:#5a6390}
+.dots{display:flex;gap:6px;margin-top:10px}.dots span{font:700 12px Montserrat,sans-serif;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.22)}.dots span.on{background:#fff;color:#1b2150}
+.manual{display:flex;gap:8px;margin-top:12px}.manual input{flex:1;height:48px;border:1.5px solid #c7d0e8;border-radius:10px;padding:0 12px;font-size:16px}
+.gate{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}.gate input{height:40px;border:1.5px solid #c7d0e8;border-radius:10px;padding:0 10px;font-size:16px;width:150px}
+.qbadge{font-size:13px;color:var(--navy);background:var(--sky);border-radius:8px;padding:8px 10px;margin-top:10px}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--muted)}.kpi b{display:block;font:800 clamp(26px,4vw,36px)/1.1 Montserrat,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi.hl{background:var(--blue);border-color:var(--blue)}.kpi.hl span{color:#cfd5ff}.kpi.hl b{color:var(--yellow)}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.box h3{margin:0 0 12px;font-size:17px;color:var(--navy);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.box h3 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.bar .t{height:22px;background:var(--sky);border-radius:6px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--red);border-radius:6px}
+.bar.cur .t i{background:var(--blue)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid #eef1f8;padding:8px 6px;vertical-align:top}
+td.tm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill.g{background:#e6f4ea;color:#0b5c2d}.pill.a{background:#fff4d6;color:#7a5200}.pill.r{background:#fdecea;color:#8c1d18}.pill.b{background:var(--sky);color:var(--navy)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools .btn{min-height:44px;font-size:14px}
+.sbar{display:flex;gap:8px}.sbar input{flex:1;height:50px;border:1.5px solid #c7d0e8;border-radius:10px;padding:0 14px;font-size:16px}
+.muted{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-view" class="hidden">
+  <header class="top"><div class="in" style="justify-content:center">
+    <img class="rcc" data-img="rcc" alt="Raniganj Chamber of Commerce" width="228" height="235">
+    <span class="presents" aria-hidden="true">PRESENTS</span>
+    <img class="expo" data-img="expo" alt="Coalfield Trade Expo 2026" width="195" height="195">
+  </div></header>
+  <div class="band-red"><h1>COMMITTEE ACCESS</h1><p>Entry scanning &amp; visitor dashboard</p></div>
+  <div class="login">
+    <form class="card" id="login-form">
+      <div class="card-h"><h3>Committee login</h3><p>Committee or gate volunteer password</p></div>
+      <div class="card-b">
+        <div id="login-alert" class="alert bad hidden" role="alert"></div>
+        <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="gate-in">This device / gate name <i>(optional)</i></label><input id="gate-in" placeholder="e.g. Main gate 1" maxlength="40"></div>
+        <button class="btn btn-red" id="login-btn" type="submit">Log in</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-view" class="hidden">
+  <div class="abar">
+    <div class="in"><img data-img="rcc" alt=""><div><b>Coalfield Trade Expo 2026</b><small id="gate-label">Committee</small></div>
+      <button class="out" id="logout" type="button">Log out</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="scan">Scan</button>
+      <button role="tab" aria-selected="false" data-tab="dash">Dashboard</button>
+      <button role="tab" aria-selected="false" data-tab="find">Search</button>
+    </div>
+  </div>
+
+  <section class="pane" id="tab-scan">
+    <div class="scan-grid">
+      <div>
+        <div id="reader"><div class="cam-idle" id="cam-idle"><div><p style="margin:0 0 12px">Point the camera at the visitor's QR pass.</p><button class="btn btn-red" id="cam-start" type="button" style="width:auto">Start camera</button><br><label class="btn btn-ghost" for="snap" style="margin-top:10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">Take a photo instead</label></div></div></div>
+        <input id="snap" type="file" accept="image/*" capture="environment" class="sr" tabindex="-1">
+        <div id="file-reader" class="hidden"></div>
+        <form class="manual" id="manual"><input id="manual-id" placeholder="Or type pass ID: CTE-XXXXXXX" autocomplete="off" aria-label="Pass ID"><button class="btn btn-blue" type="submit">Check</button></form>
+        <div class="gate"><label for="gate">Gate / device:</label><input id="gate" maxlength="40" placeholder="Main gate"></div>
+      </div>
+      <div>
+        <div class="res idle" id="res" aria-live="assertive"><p style="margin:0">Scan results appear here.<br>Green = let in · Amber = already entered today · Red = invalid</p></div>
+        <div class="qbadge hidden" id="qbadge"></div>
+        <div class="box"><h3>This device <small id="dev-count"></small></h3><table><tbody id="dev-log"><tr><td class="muted">No scans yet.</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane hidden" id="tab-dash">
+    <div class="tools" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="muted" id="dash-time">Loading…</span>
+      <div class="tools"><button class="btn btn-ghost" id="refresh" type="button">Refresh</button><button class="btn btn-blue" id="export" type="button">Download Excel (CSV)</button><a class="btn btn-ghost" id="sheet-link" target="_blank" rel="noopener">Open Google Sheet</a></div>
+    </div>
+    <div id="dash-alert" class="alert bad hidden"></div>
+    <div class="kpis">
+      <div class="kpi hl"><span>Entries today</span><b id="k-today">–</b></div>
+      <div class="kpi"><span>Total registrations</span><b id="k-reg">–</b></div>
+      <div class="kpi"><span>Registered today</span><b id="k-regtoday">–</b></div>
+      <div class="kpi"><span>Unique visitors (all days)</span><b id="k-uniq">–</b></div>
+    </div>
+    <div class="two">
+      <div class="box"><h3>Entries by expo day</h3><div id="days"></div></div>
+      <div class="box"><h3>Today by hour <small id="hours-note"></small></h3><div id="hours"></div></div>
+    </div>
+    <div class="box"><h3>Latest gate scans <small>all devices</small></h3>
+      <table class="stack"><thead><tr><th>Time</th><th>Pass</th><th>Name</th><th>Company</th><th>Result</th><th>Gate</th></tr></thead><tbody id="recent"></tbody></table></div>
+  </section>
+
+  <section class="pane hidden" id="tab-find">
+    <form class="sbar" id="find-form"><input id="q" placeholder="Name, company, mobile or pass ID" aria-label="Search visitors" autocomplete="off"><button class="btn btn-blue" type="submit">Search</button></form>
+    <div id="find-alert" class="alert info hidden" style="margin-top:12px"></div>
+    <div class="box"><table class="stack"><thead><tr><th>Pass</th><th>Name</th><th>Company</th><th>Mobile</th><th>Email</th><th>Registered</th><th>Days attended</th><th></th></tr></thead><tbody id="find-res"><tr><td class="muted">Search to see visitor details.</td></tr></tbody></table></div>
+  </section>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="qr.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), E = CTE.esc;
+  const S = CTE.store;
+  let token = S.get('cte_token', null), scanner = null, busy = false, lastCode = '', lastAt = 0, dashTimer = null;
+  const DAYS = ['17 Dec', '18 Dec', '19 Dec', '20 Dec'];
+  $('sheet-link').href = CTE.SHEET_URL || '#';
+
+  function view(v) { $('login-view').classList.toggle('hidden', v !== 'login'); $('app-view').classList.toggle('hidden', v !== 'app'); }
+  function gateName() { return S.get('cte_gate', '') || ''; }
+  const isAdmin = () => !!token && token.role === 'admin';
+  function setGate(g) { S.set('cte_gate', g); $('gate').value = g; const who = isAdmin() ? 'Committee' : 'Gate scanner'; $('gate-label').textContent = g ? who + ' · ' + g : who; }
+
+  function authed(p) {
+    if (!token || token.expires < Date.now()) return Promise.reject(Object.assign(new Error('Session expired. Please log in again.'), { server: true, auth: true }));
+    p.token = token.token;
+    return CTE.api(p).catch(err => { if (err.server && /Session expired/.test(err.message)) { logout(); err.auth = true; } throw err; });
+  }
+  function logout() { S.del('cte_token'); token = null; stopCam(); clearInterval(dashTimer); view('login'); }
+
+  // ---------- login ----------
+  $('login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = $('login-btn'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Checking…';
+    $('login-alert').classList.add('hidden');
+    try {
+      const r = await CTE.api({ action: 'login', password: $('pw').value });
+      token = { token: r.token, expires: r.expires, role: r.role || 'scanner' }; S.set('cte_token', token);
+      if ($('gate-in').value.trim()) setGate($('gate-in').value.trim());
+      $('pw').value = ''; startApp();
+    } catch (err) {
+      $('login-alert').textContent = err.server ? err.message : 'No internet connection.';
+      $('login-alert').classList.remove('hidden');
+    } finally { b.disabled = false; b.textContent = 'Log in'; }
+  });
+  $('logout').addEventListener('click', logout);
+
+  // ---------- tabs ----------
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if (!b) return; tab(b.dataset.tab);
+  });
+  function tab(t) {
+    if (!isAdmin()) t = 'scan';
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+    ['scan', 'dash', 'find'].forEach(x => $('tab-' + x).classList.toggle('hidden', x !== t));
+    clearInterval(dashTimer);
+    if (t !== 'scan') stopCam();
+    if (t === 'dash') { loadDash(); dashTimer = setInterval(() => { if (!document.hidden) loadDash(); }, 30000); }
+    S.set('cte_tab', t);
+  }
+
+  // ---------- scanner ----------
+  function loadLib() {
+    if (window.Html5Qrcode) return Promise.resolve();
+    const srcs = ['https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js', 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];
+    return srcs.reduce((p, src) => p.catch(() => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); })), Promise.reject());
+  }
+  $('cam-start').addEventListener('click', startCam);
+  async function startCam() {
+    $('cam-start').disabled = true; $('cam-start').textContent = 'Starting…';
+    try {
+      await loadLib();
+      scanner = new Html5Qrcode('reader', { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false });
+      await scanner.start({ facingMode: 'environment' }, { fps: 12, qrbox: (w, h) => { const s = Math.floor(Math.min(w, h) * 0.72); return { width: s, height: s }; } }, onCode, () => {});
+      $('cam-idle').classList.add('hidden');
+    } catch (err) {
+      $('cam-start').disabled = false; $('cam-start').textContent = 'Start camera';
+      showRes('invalid', { title: 'Camera not available', meta: 'Allow camera access, or use “Take a photo instead”, or type the pass ID below.' });
+      scanner = null;
+    }
+  }
+  function stopCam() { if (scanner) { const s = scanner; scanner = null; s.stop().then(() => s.clear()).catch(() => {}); $('cam-idle').classList.remove('hidden'); $('cam-start').disabled = false; $('cam-start').textContent = 'Start camera'; } }
+  function onCode(text) {
+    const now = Date.now();
+    if (busy || (text === lastCode && now - lastAt < 5000)) return;
+    lastCode = text; lastAt = now; checkCode(text);
+  }
+  $('snap').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    showRes('idle', { title: 'Reading QR…' });
+    try {
+      await loadLib();
+      const text = await new Html5Qrcode('file-reader', { verbose: false }).scanFile(f, false);
+      checkCode(text);
+    } catch (err) { showRes('invalid', { title: 'No QR found', meta: 'Take the photo closer, with the whole QR code in the frame.' }); beep(false); }
+  });
+  $('manual').addEventListener('submit', e => { e.preventDefault(); const v = $('manual-id').value.trim(); if (v) { checkCode(v); $('manual-id').value = ''; } });
+  $('gate').addEventListener('change', () => setGate($('gate').value.trim()));
+
+  let audio;
+  function beep(ok) {
+    try { if (navigator.vibrate) navigator.vibrate(ok ? 80 : [120, 80, 120]); } catch (e) {}
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination);
+      o.frequency.value = ok ? 880 : 220; g.gain.value = 0.15; o.start(); o.stop(audio.currentTime + (ok ? 0.15 : 0.35));
+    } catch (e) {}
+  }
+  function showRes(kind, d) {
+    const r = $('res'); r.className = 'res ' + kind;
+    const dots = d.days ? '<div class="dots">' + d.days.map((t, i) => '<span class="' + (t ? 'on' : '') + '">Day ' + (i + 1) + (t ? ' ✓' : '') + '</span>').join('') + '</div>' : '';
+    r.innerHTML = '<h2>' + E(d.title) + '</h2>' + (d.name ? '<div class="nm">' + E(d.name) + '</div>' : '') + (d.company ? '<div class="co">' + E(d.company) + '</div>' : '') + (d.meta ? '<div class="meta">' + E(d.meta) + '</div>' : '') + dots;
+  }
+  const devLog = S.get('cte_devlog', []);
+  function logDev(id, name, label, kind) {
+    devLog.unshift({ t: new Date().toTimeString().slice(0, 5), id, name, label, kind }); devLog.length = Math.min(devLog.length, 25); S.set('cte_devlog', devLog); renderDev();
+  }
+  function renderDev() {
+    const cls = { entered: 'g', repeat: 'a', invalid: 'r', outside: 'b', queued: 'b' };
+    $('dev-log').innerHTML = devLog.length ? devLog.map(x => '<tr><td class="tm">' + E(x.t) + '</td><td>' + E(x.name || x.id) + '</td><td><span class="pill ' + cls[x.kind] + '">' + E(x.label) + '</span></td></tr>').join('') : '<tr><td class="muted">No scans yet.</td></tr>';
+    $('dev-count').textContent = devLog.length ? 'last ' + devLog.length : '';
+  }
+
+  // offline queue
+  const queue = S.get('cte_queue', []);
+  function renderQueue() { $('qbadge').classList.toggle('hidden', !queue.length); $('qbadge').textContent = queue.length + ' scan(s) saved offline — will sync automatically when internet is back.'; }
+  async function flush() {
+    while (queue.length) {
+      try { await authed({ action: 'scan', code: queue[0].code, ts: queue[0].ts, gate: queue[0].gate }); queue.shift(); S.set('cte_queue', queue); }
+      catch (err) { if (!err.server || err.auth) break; queue.shift(); S.set('cte_queue', queue); }
+    }
+    renderQueue();
+  }
+  setInterval(() => { if (token && queue.length && navigator.onLine !== false) flush(); }, 20000);
+  window.addEventListener('online', flush);
+
+  async function checkCode(text) {
+    busy = true;
+    showRes('idle', { title: 'Checking…' });
+    try { if (scanner) scanner.pause(true); } catch (e) {}
+    try {
+      const r = await authed({ action: 'scan', code: text, gate: gateName() });
+      const p = r.pass || {};
+      if (r.result === 'entered') { showRes('entered', { title: '✓ Entry allowed', name: p.name, company: p.company, meta: 'Day ' + r.day + ' · ' + r.time + ' · ' + p.id, days: r.days }); beep(true); logDev(p.id, p.name, 'Day ' + r.day + ' entry', 'entered'); }
+      else if (r.result === 'repeat') { showRes('repeat', { title: 'Already entered today', name: p.name, company: p.company, meta: 'First entry today at ' + r.firstTime + ' · ' + p.id, days: r.days }); beep(false); logDev(p.id, p.name, 'Re-scan', 'repeat'); }
+      else if (r.result === 'outside') { showRes('outside', { title: 'Valid pass (not an expo day)', name: p.name, company: p.company, meta: 'Test scan only — nothing recorded for attendance. ' + p.id, days: r.days }); beep(true); logDev(p.id, p.name, 'Test OK', 'outside'); }
+      else { showRes('invalid', { title: '✗ Invalid pass', meta: 'This QR is not a Coalfield Trade Expo pass. ' + (r.id || '') }); beep(false); logDev(r.id || 'Unknown', '', 'Invalid', 'invalid'); }
+    } catch (err) {
+      if (err.auth) { busy = false; return; }
+      if (!err.server) {
+        queue.push({ code: text, ts: Date.now(), gate: gateName() }); S.set('cte_queue', queue); renderQueue();
+        showRes('queued', { title: 'Saved offline', meta: 'No internet. This scan will be recorded automatically when the connection is back. ' + text.slice(0, 40) });
+        beep(true); logDev(text.slice(0, 20), '', 'Offline', 'queued');
+      } else { showRes('invalid', { title: 'Error', meta: err.message }); beep(false); }
+    }
+    setTimeout(() => { busy = false; try { if (scanner) scanner.resume(); } catch (e) {} }, 1800);
+  }
+
+  // ---------- dashboard ----------
+  const fmtN = n => Number(n || 0).toLocaleString('en-IN');
+  async function loadDash() {
+    try {
+      const s = await authed({ action: 'stats' });
+      $('dash-alert').classList.add('hidden');
+      $('dash-time').textContent = 'Updated ' + s.generatedAt + ' · refreshes every 30 s';
+      $('k-today').textContent = s.todayDay ? fmtN(s.perDay[s.todayDay - 1]) : '—';
+      $('k-reg').textContent = fmtN(s.registrations);
+      $('k-regtoday').textContent = fmtN(s.regToday);
+      $('k-uniq').textContent = fmtN(s.uniqueVisitors);
+      const mx = Math.max(1, ...s.perDay);
+      $('days').innerHTML = s.perDay.map((n, i) => '<div class="bar' + (s.todayDay === i + 1 ? ' cur' : '') + '"><span>Day ' + (i + 1) + ' · ' + DAYS[i] + '</span><div class="t"><i style="width:' + (n / mx * 100).toFixed(1) + '%"></i></div><b>' + fmtN(n) + '</b></div>').join('');
+      const hrs = []; for (let h = 14; h <= 21; h++) hrs.push(String(h).padStart(2, '0'));
+      Object.keys(s.hours).forEach(h => { if (!hrs.includes(h)) hrs.push(h); }); hrs.sort();
+      const hm = Math.max(1, ...hrs.map(h => s.hours[h] || 0));
+      $('hours-note').textContent = s.todayDay ? 'Day ' + s.todayDay : 'not an expo day';
+      $('hours').innerHTML = s.todayDay ? hrs.map(h => { const n = s.hours[h] || 0, lab = (((+h + 11) % 12) + 1) + (+h < 12 ? ' AM' : ' PM'); return '<div class="bar cur"><span>' + lab + '</span><div class="t"><i style="width:' + (n / hm * 100).toFixed(1) + '%"></i></div><b>' + fmtN(n) + '</b></div>'; }).join('') : '<p class="muted">Hourly entries show on expo days (17–20 Dec).</p>';
+      const cls = r => /recorded/.test(r) ? 'g' : /Already/.test(r) ? 'a' : /not an expo/.test(r) ? 'b' : 'r';
+      $('recent').innerHTML = s.recent.length ? s.recent.map(r => '<tr><td class="tm">' + E(r[0].slice(5, 16)) + '</td><td class="tm">' + E(r[1]) + '</td><td>' + E(r[2]) + '</td><td>' + E(r[3]) + '</td><td><span class="pill ' + cls(r[4]) + '">' + E(r[4]) + '</span></td><td>' + E(r[6]) + '</td></tr>').join('') : '<tr><td class="muted">No scans yet.</td></tr>';
+    } catch (err) {
+      if (err.auth) return;
+      $('dash-alert').textContent = err.server ? err.message : 'No internet — showing last loaded numbers.';
+      $('dash-alert').classList.remove('hidden');
+    }
+  }
+  $('refresh').addEventListener('click', loadDash);
+  $('export').addEventListener('click', async () => {
+    const b = $('export'); b.disabled = true; b.textContent = 'Preparing file…';
+    try {
+      const r = await authed({ action: 'export' });
+      const csv = '﻿' + r.rows.map(row => row.map(c => { c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(',')).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      const d = new Date(); a.download = 'coalfield-expo-visitors-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch (err) { if (!err.auth) { $('dash-alert').textContent = err.server ? err.message : 'No internet.'; $('dash-alert').classList.remove('hidden'); } }
+    finally { b.disabled = false; b.textContent = 'Download Excel (CSV)'; }
+  });
+
+  // ---------- search ----------
+  $('find-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('q').value.trim(); const al = $('find-alert');
+    if (q.length < 3) { al.textContent = 'Type at least 3 characters.'; al.classList.remove('hidden'); return; }
+    al.textContent = 'Searching…'; al.classList.remove('hidden');
+    try {
+      const r = await authed({ action: 'search', q: q });
+      al.textContent = r.rows.length ? r.rows.length + (r.more ? '+' : '') + ' match(es)' : 'No visitor found.';
+      $('find-res').innerHTML = r.rows.map(v => {
+        const days = [7, 8, 9, 10].map((c, i) => v[c] ? '<span class="pill g">D' + (i + 1) + ' ' + E(String(v[c]).slice(0, 5)) + '</span>' : '').filter(Boolean).join(' ') || '<span class="muted">Not yet</span>';
+        return '<tr><td class="tm">' + E(v[0]) + '</td><td>' + E(v[1]) + '</td><td>' + E(v[2]) + '</td><td class="tm"><a href="tel:' + E(v[3]) + '">' + E(v[3]) + '</a></td><td>' + E(v[4]) + '</td><td class="tm">' + E(String(v[5]).slice(0, 16)) + '</td><td>' + days + '</td><td><button class="btn btn-ghost" style="min-height:38px;font-size:13px" data-resend="' + E(v[0]) + '">Resend email</button></td></tr>';
+      }).join('') || '<tr><td class="muted">No visitor found.</td></tr>';
+    } catch (err) { if (!err.auth) al.textContent = err.server ? err.message : 'No internet.'; }
+  });
+  $('find-res').addEventListener('click', async e => {
+    const b = e.target.closest('[data-resend]'); if (!b) return;
+    b.disabled = true; b.textContent = 'Sending…';
+    try { const r = await authed({ action: 'resend', id: b.dataset.resend }); b.textContent = r.status === 'Sent' ? 'Sent ✓' : r.status; }
+    catch (err) { b.textContent = 'Failed'; b.disabled = false; }
+  });
+
+  // ---------- start ----------
+  function startApp() {
+    if (!token || !token.role) { logout(); return; }
+    authed({ action: 'check' }).catch(() => {});
+    document.querySelectorAll('.tabs button[data-tab=dash], .tabs button[data-tab=find]').forEach(b => b.classList.toggle('hidden', !isAdmin()));
+    view('app'); setGate(gateName()); renderDev(); renderQueue(); tab(S.get('cte_tab', 'scan')); if (queue.length) flush(); }
+  if (token && token.expires > Date.now()) startApp(); else view('login');
+}
+</script>
+</body>
+</html>
